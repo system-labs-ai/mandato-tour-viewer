@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="180" y1="120" x2="1380" y2="840" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1B3556"/>
+      <stop offset="0.53" stop-color="#0F2138"/>
+      <stop offset="1" stop-color="#0B1320"/>
+    </linearGradient>
+    <radialGradient id="light" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1112 260) rotate(133.131) scale(640 540)">
+      <stop stop-color="#7BB1FF" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#7BB1FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#light)"/>
+  <rect x="128" y="108" width="1344" height="684" rx="36" fill="#0E1E33" fill-opacity="0.72" stroke="white" stroke-opacity="0.16"/>
+  <path d="M250 648L470 470L642 598L784 468L938 614L1116 396L1360 648" stroke="#7EAFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="470" cy="470" r="20" fill="#92BDFF"/>
+  <circle cx="784" cy="468" r="20" fill="#92BDFF"/>
+  <circle cx="1116" cy="396" r="20" fill="#92BDFF"/>
+  <text x="180" y="230" fill="#F4F8FF" font-size="72" font-family="'Segoe UI', sans-serif" font-weight="700">Riverside Demo Loft</text>
+  <text x="180" y="302" fill="#A7C0E9" font-size="34" font-family="'Segoe UI', sans-serif">Gaussian Splat Virtual Tour</text>
+</svg>

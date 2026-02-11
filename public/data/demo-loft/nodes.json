@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "startNodeId": "living_01",
+  "nodes": [
+    {
+      "id": "living_01",
+      "room": "Living Room",
+      "pos": [0.0, 0.3, 4.5],
+      "lookAt": [0.0, 0.3, 0.0],
+      "fov": 60,
+      "thumb": "/images/demo-loft/thumbs/living_01.svg",
+      "hotspots": [
+        {
+          "id": "to_kitchen",
+          "label": "Kitchen",
+          "anchor": [1.4, 0.1, 0.2],
+          "toNodeId": "kitchen_01"
+        },
+        {
+          "id": "to_hall",
+          "label": "Hallway",
+          "anchor": [-1.2, 0.2, 1.1],
+          "toNodeId": "hall_01"
+        }
+      ]
+    },
+    {
+      "id": "kitchen_01",
+      "room": "Kitchen",
+      "pos": [2.1, 0.5, 2.7],
+      "lookAt": [0.2, 0.4, 0.0],
+      "fov": 58,
+      "thumb": "/images/demo-loft/thumbs/kitchen_01.svg",
+      "hotspots": [
+        {
+          "id": "kitchen_to_living",
+          "label": "Living",
+          "anchor": [0.4, 0.1, 1.9],
+          "toNodeId": "living_01"
+        },
+        {
+          "id": "kitchen_to_bed",
+          "label": "Bedroom",
+          "anchor": [2.5, 0.2, 0.5],
+          "toNodeId": "bedroom_01"
+        }
+      ]
+    },
+    {
+      "id": "hall_01",
+      "room": "Hallway",
+      "pos": [-2.0, 0.4, 2.6],
+      "lookAt": [-0.4, 0.4, 0.4],
+      "fov": 62,
+      "thumb": "/images/demo-loft/thumbs/hall_01.svg",
+      "hotspots": [
+        {
+          "id": "hall_to_living",
+          "label": "Living",
+          "anchor": [-0.6, 0.3, 1.4],
+          "toNodeId": "living_01"
+        },
+        {
+          "id": "hall_to_bed",
+          "label": "Bedroom",
+          "anchor": [-2.2, 0.3, 0.7],
+          "toNodeId": "bedroom_01"
+        }
+      ]
+    },
+    {
+      "id": "bedroom_01",
+      "room": "Bedroom",
+      "pos": [1.8, 0.6, -0.5],
+      "lookAt": [0.3, 0.6, 0.5],
+      "fov": 56,
+      "thumb": "/images/demo-loft/thumbs/bedroom_01.svg",
+      "hotspots": [
+        {
+          "id": "bed_to_kitchen",
+          "label": "Kitchen",
+          "anchor": [1.2, 0.3, 1.4],
+          "toNodeId": "kitchen_01"
+        },
+        {
+          "id": "bed_to_hall",
+          "label": "Hallway",
+          "anchor": [0.1, 0.3, 1.6],
+          "toNodeId": "hall_01"
+        }
+      ]
+    }
+  ]
+}
