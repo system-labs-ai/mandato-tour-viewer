@@ -59,5 +59,6 @@ describe('AgentCard', () => {
     );
     const link = screen.getByRole('link');
     expect(link.getAttribute('target')).toBe('_blank');
+    expect(link.getAttribute('rel')).toBe('noopener noreferrer');
   });
 });
