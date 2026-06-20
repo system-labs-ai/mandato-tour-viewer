@@ -19,12 +19,6 @@ export interface TourNode {
   hotspots: TourHotspot[];
 }
 
-export interface TourNodesDocument {
-  version: 1;
-  startNodeId: string;
-  nodes: TourNode[];
-}
-
 export interface TourAgent {
   name: string;
   phone: string; // WhatsApp number, international format e.g. +27821234567

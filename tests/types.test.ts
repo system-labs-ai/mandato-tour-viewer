@@ -25,6 +25,18 @@ describe('TourProperty', () => {
   });
 });
 
+describe('TourAgent required fields', () => {
+  it('rejects missing name', () => {
+    // @ts-expect-error — name is required
+    const _agent: TourAgent = { phone: '+27821234567' };
+  });
+
+  it('rejects missing phone', () => {
+    // @ts-expect-error — phone is required
+    const _agent: TourAgent = { name: 'Sara' };
+  });
+});
+
 describe('TourProject extended fields', () => {
   it('accepts agent field', () => {
     const project: TourProject = {
