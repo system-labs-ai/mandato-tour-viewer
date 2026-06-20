@@ -9,10 +9,10 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: '#0D111A',
-        mist: '#ECF4FF',
-        accent: '#2F7CF6',
-        accentSoft: '#8CB3FF',
+        ink: '#0F0F0F',
+        mist: '#F5EFE6',
+        accent: '#C9A96E',
+        accentSoft: '#E2C99A',
       },
       boxShadow: {
         glass: '0 12px 48px rgba(7, 12, 28, 0.25)',
