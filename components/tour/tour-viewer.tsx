@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronLeft, Compass, Gauge, MapPinned, Sparkles } from 'lucide-react';
+import { Compass, Gauge, MapPinned, Sparkles } from 'lucide-react';
 import Link from 'next/link';
 import { PlayCanvasSplatScene } from '@/components/tour/playcanvas-splat-scene';
 import { HotspotOverlay } from '@/components/tour/hotspot-overlay';
@@ -11,6 +11,9 @@ import { tourNodesSchema } from '@/lib/tour/schema';
 import { detectPreferredQuality, resolveSplatUrl } from '@/lib/tour/project-utils';
 import { CameraFrameSnapshot, CameraPose, QualityTier, TourNode, TourProject, Vec3Tuple } from '@/lib/tour/types';
 import { cn } from '@/lib/utils/cn';
+import { AgentCard } from '@/components/tour/agent-card';
+import { PropertyBar } from '@/components/tour/property-bar';
+import { ShareButton } from '@/components/tour/share-button';
 
 interface TourViewerProps {
   project: TourProject;
@@ -545,16 +548,13 @@ export function TourViewer({ project }: TourViewerProps) {
       <div className="viewer-overlay flex items-start justify-center p-4 sm:p-5">
         <div className="glass-panel flex w-full max-w-[1200px] flex-col gap-3 rounded-2xl px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
           <div className="flex flex-wrap items-center gap-3">
-            <Link
-              href="/"
-              data-ui-interactive="true"
-              className="inline-flex items-center gap-1 rounded-full border border-white/20 px-3 py-1 text-xs uppercase tracking-[0.12em] text-mist/85 hover:border-accentSoft"
-            >
-              <ChevronLeft className="h-3.5 w-3.5" />
-              Dashboard
+            <Link href="/" data-ui-interactive="true" className="flex-shrink-0">
+              <img src="/mandato-logo.svg" alt="Mandato" width={96} height={20} />
             </Link>
             <div>
-              <p className="text-xs uppercase tracking-[0.18em] text-mist/70">Apartment</p>
+              <p className="text-xs uppercase tracking-[0.18em] text-mist/70">
+                {project.property ? 'Property' : 'Tour'}
+              </p>
               <p className="text-base font-semibold text-white">{project.name}</p>
             </div>
           </div>
@@ -637,19 +637,22 @@ export function TourViewer({ project }: TourViewerProps) {
               Fade
             </button>
 
-            <button
-              type="button"
-              data-ui-interactive="true"
-              onClick={() => setEditorMode((value) => !value)}
-              className={cn(
-                'inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs uppercase tracking-[0.1em] transition-colors',
-                editorMode
-                  ? 'border-emerald-300/80 bg-emerald-400/20 text-white'
-                  : 'border-white/25 bg-black/30 text-mist/85 hover:text-white',
-              )}
-            >
-              {editorMode ? 'Editing' : 'Editor'}
-            </button>
+            {process.env.NODE_ENV !== 'production' && (
+              <button
+                type="button"
+                data-ui-interactive="true"
+                onClick={() => setEditorMode((value) => !value)}
+                className={cn(
+                  'inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs uppercase tracking-[0.1em] transition-colors',
+                  editorMode
+                    ? 'border-emerald-300/80 bg-emerald-400/20 text-white'
+                    : 'border-white/25 bg-black/30 text-mist/85 hover:text-white',
+                )}
+              >
+                {editorMode ? 'Editing' : 'Editor'}
+              </button>
+            )}
+            <ShareButton />
           </div>
         </div>
       </div>
@@ -835,6 +838,15 @@ export function TourViewer({ project }: TourViewerProps) {
           </section>
         </div>
       ) : null}
+
+      <div className="viewer-overlay flex items-end justify-between gap-4 p-4 sm:p-5">
+        <div>
+          {project.agent ? <AgentCard agent={project.agent} /> : null}
+        </div>
+        <div>
+          {project.property ? <PropertyBar property={project.property} /> : null}
+        </div>
+      </div>
 
       <LoadingOverlay
         projectName={project.name}
