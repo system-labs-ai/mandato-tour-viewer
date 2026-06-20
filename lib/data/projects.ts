@@ -7,9 +7,18 @@ export const projects: TourProject[] = [
     posterUrl: '/images/demo-loft/poster.svg',
     nodesUrl: '/data/demo-loft/nodes.json',
     splatUrlHigh: '/assets/rotated_55k.ply',
-    // Replace with a true lower-budget mobile splat in production.
     splatUrlMobile: '/assets/rotated_55k.ply',
     defaultQuality: 'high',
+    agent: {
+      name: 'Mandato Agent',
+      phone: '+27000000000',
+    },
+    property: {
+      price: 'R 4 200 000',
+      beds: 2,
+      baths: 2,
+      sqm: 95,
+    },
   },
 ];
 
