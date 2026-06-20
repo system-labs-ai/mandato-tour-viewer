@@ -25,6 +25,19 @@ export interface TourNodesDocument {
   nodes: TourNode[];
 }
 
+export interface TourAgent {
+  name: string;
+  phone: string; // WhatsApp number, international format e.g. +27821234567
+  photoUrl?: string;
+}
+
+export interface TourProperty {
+  price?: string;   // formatted string e.g. "R 4 200 000"
+  beds?: number;
+  baths?: number;
+  sqm?: number;
+}
+
 export interface TourProject {
   id: string;
   name: string;
@@ -34,6 +47,8 @@ export interface TourProject {
   splatUrlHigh?: string;
   splatUrlMobile?: string;
   defaultQuality?: QualityTier;
+  agent?: TourAgent;
+  property?: TourProperty;
 }
 
 export interface CameraPose {
